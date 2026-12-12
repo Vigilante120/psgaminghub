@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { POLICIES_UPDATED, STORE_NAME } from "@/lib/store";
+import { POLICIES_UPDATED, STORE_NAME, isPlaceholder } from "@/lib/store";
 
-export const LEGAL_LINKS = [
-  { href: "/about", label: "About us" },
-  { href: "/contact", label: "Contact us" },
-  { href: "/shipping-policy", label: "Delivery policy" },
-  { href: "/refund-policy", label: "Refund & cancellation" },
-  { href: "/terms", label: "Terms of service" },
+/** The footer's "Policies" column, in order. */
+export const POLICY_LINKS = [
   { href: "/privacy-policy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of service" },
+  { href: "/refund-policy", label: "Refund & cancellation" },
+  { href: "/delivery-policy", label: "Delivery policy" },
+  { href: "/contact", label: "Contact & grievances" },
 ];
+
+export const LEGAL_LINKS = [{ href: "/about", label: "About us" }, ...POLICY_LINKS];
 
 /** Shared layout for About, Contact and the policy pages: readable column, headings, links to the others. */
 export default function LegalPage({
@@ -32,7 +34,7 @@ export default function LegalPage({
       </nav>
       <h1 className="font-display text-3xl font-bold uppercase tracking-wide sm:text-4xl">{title}</h1>
       {intro && <p className="mt-3 text-muted">{intro}</p>}
-      {updated && <p className="mt-2 text-xs text-muted">Last updated: {POLICIES_UPDATED}</p>}
+      {updated && <p className="mt-2 text-xs text-muted">Effective date: <Fill value={POLICIES_UPDATED} /></p>}
 
       <div className="legal mt-8 space-y-4 leading-relaxed text-muted">{children}</div>
 
@@ -55,4 +57,9 @@ export default function LegalPage({
 /** Section heading inside a policy page. */
 export function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="!mt-10 font-display text-xl font-bold uppercase tracking-wide text-white">{children}</h2>;
+}
+
+/** A business detail; a [PLACEHOLDER] still waiting to be filled in is highlighted so it can't be missed. */
+export function Fill({ value }: { value: string }) {
+  return isPlaceholder(value) ? <mark className="rounded bg-amber-400/20 px-1 text-amber-200">{value}</mark> : <>{value}</>;
 }

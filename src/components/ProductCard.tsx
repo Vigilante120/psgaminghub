@@ -1,15 +1,12 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { LOW_STOCK, fromPrice, inr, productConsoles, soldOut } from "@/lib/store";
+import { LOW_STOCK, fromPrice, inr, productConsoles, retailDiscount, soldOut } from "@/lib/store";
 import Cover from "./Cover";
 import QuickAdd from "./QuickAdd";
 import { AdminEditButton } from "./AdminEdit";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const off =
-    product.compare_at_price && product.compare_at_price > product.price
-      ? Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)
-      : 0;
+  const off = retailDiscount(product);
   const out = soldOut(product);
   // Low-stock hint: copies left across the slots on sale, only when every one of them is tracked.
   const counts = [product.primary_stock, ...(product.secondary_price != null ? [product.secondary_stock] : [])];
@@ -32,7 +29,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         {off > 0 && (
-          <span className="absolute left-3 top-3 rounded-md bg-hot px-2 py-1 font-display text-xs font-bold">
+          <span title="Primary price vs retail price" className="absolute left-3 top-3 rounded-md bg-hot px-2 py-1 font-display text-xs font-bold">
             -{off}%
           </span>
         )}
@@ -55,7 +52,11 @@ export default function ProductCard({ product }: { product: Product }) {
               {product.secondary_price != null && <span className="mr-1 text-xs font-normal text-muted">from</span>}
               {inr(fromPrice(product))}
             </div>
-            {off > 0 && <div className="text-xs text-muted line-through">{inr(product.compare_at_price!)}</div>}
+            {off > 0 && (
+              <div className="text-xs text-muted" title="Retail price of the game, for comparison">
+                Retail <span className="line-through">{inr(product.compare_at_price!)}</span>
+              </div>
+            )}
           </div>
           <QuickAdd product={product} />
         </div>

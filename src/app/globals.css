@@ -282,7 +282,7 @@ body {
   background: linear-gradient(135deg, rgb(47 107 255 / 0.22), rgb(139 92 246 / 0.18)), var(--color-ink);
 }
 
-/* Floating PlayStation-style shapes behind collection headers */
+/* Floating shapes behind collection headers */
 @keyframes drift {
   0%,
   100% {

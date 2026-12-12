@@ -5,7 +5,7 @@ export const STORE_NAME = "PS GAMING HUB";
 // We only sell PS4 / PS5 games for now. PC games and PS Plus are hidden (see migration 002).
 export const CATEGORIES: { slug: Category | "all"; label: string; blurb: string }[] = [
   { slug: "all", label: "All Games", blurb: "Every PS5 & PS4 game in the hub: buy Primary or Secondary, or rent for 30 days" },
-  { slug: "playstation-games", label: "PlayStation Games", blurb: "PS5 & PS4 games: buy Primary or Secondary, or rent for 30 days" },
+  { slug: "playstation-games", label: "PS5 & PS4 Games", blurb: "PS5 & PS4 games: buy Primary or Secondary, or rent for 30 days" },
 ];
 
 export const CONSOLES: Console[] = ["PS5", "PS4"];
@@ -42,8 +42,12 @@ export const RENT_DAYS = 30;
 
 /** Most copies of one game + console + slot in a single order (place_order enforces the same cap). */
 export const MAX_QTY = 5;
-/** At or below this many copies, the store shows the exact number ("Only 3 left"). */
-export const LOW_STOCK = 5;
+/**
+ * At or below this many copies, the store shows the real count ("Only 2 left"), taken from
+ * products.primary_stock / secondary_stock (place_order takes copies off, cancelling puts them back).
+ * Keep this well below the usual stock level, or the notice shows on every game, which reads as false urgency.
+ */
+export const LOW_STOCK = 2;
 
 /** Copies left for a slot; null = not tracked. Rent shares the Secondary count. */
 export function slotStock(product: Pick<Product, "primary_stock" | "secondary_stock">, slot: Slot): number | null {
@@ -62,6 +66,17 @@ export function stockLabel(stock: number | null): { text: string; tone: "ok" | "
   if (stock <= 0) return { text: "Out of stock", tone: "out" };
   return { text: `Only ${stock} left`, tone: "low" };
 }
+
+/**
+ * Percent off the retail price (compare_at_price) for the Primary price, 0 when there's no retail price.
+ * The crossed-out price is always labelled "Retail" so shoppers know what it is.
+ */
+export function retailDiscount(product: Pick<Product, "price" | "compare_at_price">) {
+  const c = product.compare_at_price;
+  return c && c > product.price ? Math.round(((c - product.price) / c) * 100) : 0;
+}
+/** Discounts above this are flagged in the admin so the retail price can be double-checked. */
+export const DISCOUNT_CHECK = 70;
 
 /** Slot as shown to people: Rent always means a Secondary slot. */
 export function slotLabel(slot: Slot) {
@@ -233,10 +248,33 @@ export function reviewName(fullName: string | null | undefined) {
 }
 
 // ---------- Store contact & policies ---------------------------------
+// Business details shown on the Contact and policy pages. Every value in [SQUARE BRACKETS]
+// is a placeholder: fill it in before this goes live (see the list in the PR / hand-off notes).
 
-/** Public support email shown on the Contact and policy pages; null shows WhatsApp only. */
-export const SUPPORT_EMAIL: string | null = null;
-/** "Last updated" date printed on the policy pages. */
-export const POLICIES_UPDATED = "12 December 2026";
-/** Longest a refund takes to reach the customer, in working days (Refund policy). */
-export const REFUND_DAYS = 7;
+export const BUSINESS = {
+  legalName: "[LEGAL BUSINESS NAME]",
+  address: "[REGISTERED ADDRESS]",
+  gstin: "[GSTIN]",
+  supportEmail: "[SUPPORT EMAIL]",
+  /** e.g. "10 am – 10 pm IST, Monday to Sunday" */
+  supportHours: "[SUPPORT HOURS]",
+  /** Hours in which orders are delivered, e.g. "10 am – 10 pm IST, every day" */
+  workingHours: "[WORKING HOURS]",
+  grievanceOfficer: "[GRIEVANCE OFFICER NAME]",
+  grievanceEmail: "[GRIEVANCE EMAIL]",
+  /** e.g. "within 5–7 working days" */
+  refundTimeline: "[REFUND TIMELINE]",
+  /** How long order records are kept, e.g. "8 years (as Indian tax law requires)" */
+  orderRetention: "[ORDER RECORD RETENTION PERIOD]",
+} as const;
+
+/** True for a value that is still a [PLACEHOLDER]. */
+export function isPlaceholder(v: string) {
+  return /^\[.*\]$/.test(v);
+}
+
+/** "Last updated" / effective date printed on the policy pages. */
+export const POLICIES_UPDATED = "[EFFECTIVE DATE]";
+
+/** Our existing promise, quoted word for word on the FAQ, Refund policy and Terms. */
+export const REFUND_PROMISE = "If we can't complete your order, we refund you in full.";

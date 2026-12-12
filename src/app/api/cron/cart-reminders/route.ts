@@ -116,7 +116,7 @@ export async function GET(request: Request) {
       body: JSON.stringify({
         from: process.env.ORDER_EMAIL_FROM || `${STORE_NAME} <onboarding@resend.dev>`,
         to: [user.email],
-        subject: "Your cart is waiting 🛒 Buy fast before stock runs out",
+        subject: "Your cart is waiting 🛒",
         headers: unsub ? { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
         ...cartEmail(name, lines, unsub),
       }),
@@ -145,7 +145,7 @@ function cartEmail(name: string, lines: Line[], unsub: string | null) {
   const text = [
     `Hi ${name},`,
     "",
-    "Your cart is waiting! Buy fast before stock runs out:",
+    "Your cart is waiting! These games are still in your cart:",
     "",
     ...lines.map((l) => `- ${l.quantity > 1 ? `${l.quantity}× ` : ""}${l.title} (${l.platform} ${slotLabel(l.slot)}) ${inr(l.price * l.quantity)}${stockNote(l) ? ` · ${stockNote(l)}` : ""}`),
     "",
@@ -178,7 +178,7 @@ function cartEmail(name: string, lines: Line[], unsub: string | null) {
     <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:520px">
       <p>Hi ${esc(name)},</p>
       <p style="font-size:18px;font-weight:bold;margin:0 0 4px">Your cart is waiting 🛒</p>
-      <p style="margin-top:0">Buy fast before stock runs out! These games are still in your cart:</p>
+      <p style="margin-top:0">These games are still in your cart:</p>
       <table style="width:100%;border-collapse:collapse;border-top:1px solid #eee;border-bottom:1px solid #eee">${rows}</table>
       <p style="text-align:right;margin:8px 0 20px">Total: <b>${esc(inr(total))}</b></p>
       <p style="text-align:center">

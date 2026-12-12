@@ -1,12 +1,14 @@
+// DRAFT FOR LEGAL REVIEW: written from how the store works today, not checked by a lawyer.
+// Values in [SQUARE BRACKETS] come from BUSINESS in src/lib/store.ts and must be filled in before launch.
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalPage, { H2 } from "@/components/LegalPage";
-import ContactDetails from "@/components/ContactDetails";
-import { STORE_NAME, SUPPORT_EMAIL, whatsappLink } from "@/lib/store";
+import LegalPage, { Fill, H2 } from "@/components/LegalPage";
+import { Email, formatPhone } from "@/components/ContactDetails";
+import { BUSINESS, STORE_NAME, whatsappLink } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "Contact us",
-  description: `Contact ${STORE_NAME} on WhatsApp for orders, payments, delivery and support.`,
+  title: "Contact us & grievances",
+  description: `Contact ${STORE_NAME} for orders, payments, delivery and support, and reach our Grievance Officer.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -24,25 +26,46 @@ export default function ContactPage() {
           Chat with us on WhatsApp
         </a>
       )}
-      <H2>Ways to reach us</H2>
-      <ContactDetails />
+
+      <H2>Customer support</H2>
+      <ul>
+        {wa && (
+          <li>
+            WhatsApp (fastest): <a href={whatsappLink(wa, `Hi ${STORE_NAME}, I have a question`)} target="_blank" rel="noreferrer">{formatPhone(wa)}</a>
+          </li>
+        )}
+        <li>Email: <Email value={BUSINESS.supportEmail} /></li>
+        <li>Support hours: <Fill value={BUSINESS.supportHours} /></li>
+      </ul>
       <p>
-        WhatsApp is the fastest way to reach us. We usually reply within a few hours during working hours.
-        {SUPPORT_EMAIL ? " Emails are answered within 1–2 working days." : ""}
-      </p>
-      <H2>About an order?</H2>
-      <p>
-        Please include your <strong>order number</strong> (for example PSG-1024). You can find it on{" "}
+        About an order? Please include your <strong>order number</strong> (for example PSG-1024). You can find it on{" "}
         <Link href="/orders">My orders</Link>.
       </p>
-      <H2>Complaints</H2>
+
+      <H2>Business details</H2>
+      <ul>
+        <li>Store name: {STORE_NAME}</li>
+        <li>Legal business name: <Fill value={BUSINESS.legalName} /></li>
+        <li>Registered address: <Fill value={BUSINESS.address} /></li>
+        <li>GSTIN: <Fill value={BUSINESS.gstin} /></li>
+        <li>Website: www.psgaminghub.com</li>
+      </ul>
+
+      <H2>Grievance Officer</H2>
       <p>
-        If something isn't right, message us with your order number and what happened. We acknowledge complaints within
-        48 hours and aim to resolve them within 30 days, as the Consumer Protection (E-Commerce) Rules, 2020 require.
+        In line with the Consumer Protection (E-Commerce) Rules, 2020, you can raise any complaint with our Grievance Officer:
+      </p>
+      <ul>
+        <li>Name: <Fill value={BUSINESS.grievanceOfficer} /></li>
+        <li>Email: <Email value={BUSINESS.grievanceEmail} /></li>
+        <li>Address: <Fill value={BUSINESS.address} /></li>
+      </ul>
+      <p>
+        We acknowledge every complaint within <strong>48 hours</strong> and resolve it within <strong>1 month</strong> of
+        receiving it. Please include your order number and what happened.
       </p>
       <p className="text-sm">
-        {STORE_NAME}, India. See also our <Link href="/refund-policy">refund policy</Link> and{" "}
-        <Link href="/terms">terms of service</Link>.
+        See also our <Link href="/refund-policy">refund policy</Link> and <Link href="/terms">terms of service</Link>.
       </p>
     </LegalPage>
   );

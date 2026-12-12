@@ -29,6 +29,14 @@ export default function AddToCart({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const price = slotPrice(product, slot) ?? product.price;
 
+  // ?slot=Primary (used by the /primary landing page) picks that slot, if it's on sale and in stock.
+  // Read on the client so the product page stays statically rendered.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("slot");
+    const match = SLOTS.find((s) => s.slot.toLowerCase() === wanted?.toLowerCase());
+    if (match && slotPrice(product, match.slot) != null && slotStock(product, match.slot) !== 0) setSlot(match.slot);
+  }, [product]);
+
   // Live stock: Supabase pushes every change to this game's row, so counts update while the page is open.
   useEffect(() => {
     const supabase = createClient();

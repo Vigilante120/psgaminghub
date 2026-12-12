@@ -1,28 +1,29 @@
-// Banner at the top of a collection page: glowing panel, drifting controller shapes,
+// Banner at the top of a collection page: glowing panel, drifting abstract shapes,
 // two-tone title and quick facts. Server component; the motion is pure CSS.
 
 const SHAPES = [
   // [shape, colour, position/size classes, delay, base rotation]
-  ["triangle", "#36d6ff", "hidden sm:block right-[30%] top-6 h-20 w-20", "0s", "-8deg"],
-  ["circle", "#ff3d6e", "right-[8%] top-4 h-16 w-16 sm:h-24 sm:w-24", "-2s", "0deg"],
-  ["cross", "#2f6bff", "hidden sm:block right-[20%] bottom-4 h-16 w-16", "-4s", "12deg"],
-  ["square", "#8b5cf6", "right-[4%] bottom-6 h-10 w-10 sm:h-14 sm:w-14", "-1s", "18deg"],
+  // Deliberately generic: no console button symbols (triangle / circle / cross / square), to keep clear of trademarks.
+  ["hexagon", "#36d6ff", "hidden sm:block right-[30%] top-6 h-20 w-20", "0s", "-8deg"],
+  ["bolt", "#ff3d6e", "right-[8%] top-4 h-16 w-16 sm:h-24 sm:w-24", "-2s", "0deg"],
+  ["diamond", "#2f6bff", "hidden sm:block right-[20%] bottom-4 h-16 w-16", "-4s", "12deg"],
+  ["star", "#8b5cf6", "right-[4%] bottom-6 h-10 w-10 sm:h-14 sm:w-14", "-1s", "18deg"],
 ] as const;
 
 function Shape({ kind, color }: { kind: (typeof SHAPES)[number][0]; color: string }) {
   const common = { fill: "none", stroke: color, strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-[0_0_14px_currentColor]" style={{ color }} aria-hidden="true">
-      {kind === "triangle" && <path d="M50 14 88 82H12z" {...common} />}
-      {kind === "circle" && <circle cx="50" cy="50" r="36" {...common} />}
-      {kind === "cross" && <path d="M20 20l60 60M80 20 20 80" {...common} />}
-      {kind === "square" && <rect x="16" y="16" width="68" height="68" rx="6" {...common} />}
+      {kind === "hexagon" && <path d="M50 12 83 31v38L50 88 17 69V31z" {...common} />}
+      {kind === "bolt" && <path d="M56 10 24 56h24l-6 34 34-48H52z" {...common} />}
+      {kind === "diamond" && <path d="M50 12 86 50 50 88 14 50z" {...common} />}
+      {kind === "star" && <path d="m50 12 11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" {...common} />}
     </svg>
   );
 }
 
 export default function CollectionHero({ label, blurb, count }: { label: string; blurb: string; count: number }) {
-  // Last word in the brand gradient: "PLAYSTATION GAMES" → PLAYSTATION + GAMES
+  // Last word in the brand gradient: "PS5 & PS4 GAMES" → PS5 & PS4 + GAMES
   const words = label.split(" ");
   const last = words.pop();
 
@@ -33,7 +34,7 @@ export default function CollectionHero({ label, blurb, count }: { label: string;
       <div className="absolute -bottom-32 right-10 -z-10 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
       <div className="bg-grid absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,transparent,black_60%)]" aria-hidden="true" />
 
-      {/* Controller shapes: faint on phones so they never fight the title */}
+      {/* Background shapes: faint on phones so they never fight the title */}
       <div className="absolute inset-y-0 right-0 -z-10 w-full opacity-30 sm:w-1/2 sm:opacity-70" aria-hidden="true">
         {SHAPES.map(([kind, color, pos, delay, rot]) => (
           <div

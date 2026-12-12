@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { CATEGORIES } from "@/lib/store";
-import { LEGAL_LINKS } from "./LegalPage";
+import { POLICY_LINKS } from "./LegalPage";
 
 export default function Footer() {
   const wa = process.env.NEXT_PUBLIC_WHATSAPP;
@@ -40,7 +40,7 @@ export default function Footer() {
             <li><Link href="/#how-it-works" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">How delivery works</Link></li>
             <li><Link href="/#faq" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">FAQ</Link></li>
             <li><Link href="/orders" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">Track my order</Link></li>
-            <li><Link href="/contact" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">Contact us</Link></li>
+            <li><Link href="/about" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">About us</Link></li>
             {wa && (
               <li>
                 <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">
@@ -51,9 +51,9 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="font-display text-sm font-semibold uppercase tracking-wider">Company</h4>
+          <h4 className="font-display text-sm font-semibold uppercase tracking-wider">Policies</h4>
           <ul className="mt-2 text-sm text-muted lg:mt-4 lg:space-y-2.5">
-            {LEGAL_LINKS.filter((l) => l.href !== "/contact").map((l) => (
+            {POLICY_LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">
                   {l.label}

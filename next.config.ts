@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
   },
+  async redirects() {
+    return [{ source: "/shipping-policy", destination: "/delivery-policy", permanent: true }];
+  },
   async headers() {
     return [
       {

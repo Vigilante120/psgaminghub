@@ -22,24 +22,23 @@ const chakra = Chakra_Petch({
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const DESCRIPTION =
-  "Buy PS5 and PS4 games at the best prices in India: Primary or Secondary slot, or rent for 30 days. Pay with UPI, fast delivery on WhatsApp.";
+  "PS5 and PS4 games at prices that make sense. Primary slot on your own account, Secondary slot played from an ID we provide (online only), or rent for 30 days. Pay with UPI, delivery on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "PS GAMING HUB — Buy PS5 & PS4 Games in India at the Best Price", template: "%s · PS GAMING HUB" },
+  title: { default: "PS GAMING HUB — PS5 & PS4 Games in India, Prices That Make Sense", template: "%s · PS GAMING HUB" },
   description: DESCRIPTION,
   applicationName: STORE_NAME,
   keywords: [
     "PS5 games",
     "PS4 games",
     "buy PS5 games India",
-    "cheap PS5 games",
     "PS5 digital games",
     "PS4 digital games",
     "PS5 primary account",
     "PS5 secondary account",
     "rent PS5 games",
-    "PlayStation games UPI",
+    "PS5 games UPI",
   ],
   openGraph: { type: "website", siteName: STORE_NAME, locale: "en_IN", url: "/", description: DESCRIPTION },
   twitter: { card: "summary_large_image" },

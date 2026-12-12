@@ -38,7 +38,6 @@ export function productJsonLd(
     url,
     sku: p.slug,
     category: "Video Games",
-    brand: { "@type": "Brand", name: "PlayStation" },
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",

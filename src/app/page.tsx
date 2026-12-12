@@ -7,41 +7,12 @@ import Cover from "@/components/Cover";
 import SlotInfo from "@/components/SlotInfo";
 import ReviewCard from "@/components/ReviewCard";
 import { getLatestReviews } from "@/lib/reviews";
+import { FAQ } from "@/lib/faq";
 
 export const metadata = { alternates: { canonical: "/" } };
 
-const PERKS = ["⚡ Fast delivery", "💸 Best prices in India", "📲 Pay with any UPI app", "🎧 WhatsApp support", "✅ On your own account", "🧾 Purchase receipt with every order"];
+const PERKS = ["⚡ Fast delivery", "💸 Prices that make sense", "📲 Pay with any UPI app", "🎧 WhatsApp support", "✅ Primary: on your own account", "🧾 Purchase receipt with every order"];
 
-const FAQ = [
-  {
-    q: "What's the difference between Primary and Secondary?",
-    a: "Primary: you play from your personal account, with lifetime access, online and offline. Secondary: you play from the ID we provide, with the same gameplay and features, but online only. With Secondary, you must stay connected to the internet (Wi-Fi) at all times.",
-  },
-  {
-    q: "How does Rent work?",
-    a: "Rent gives you a Secondary slot (the ID we provide, online only) for 30 days. The 30 days start when we deliver the game. When they're over, we email you the steps to remove the ID from your PS5 or PS4. Primary slots are only sold, never rented.",
-  },
-  {
-    q: "How do I receive my game?",
-    a: "After paying, attach the payment screenshot and your details (for example: PS5 Secondary – John – +91 6239689030) on your order page, then confirm with us on WhatsApp. We verify the payment and complete delivery with you on WhatsApp. You then get the purchase receipt on your order page.",
-  },
-  {
-    q: "How long does delivery take?",
-    a: "Most orders are completed within minutes of payment verification during working hours. You can track the status any time on your order page.",
-  },
-  {
-    q: "How do I pay more than ₹2,000?",
-    a: "Our QR code takes up to ₹2,000 per payment, so for ₹4,000 you scan and pay twice (the order page splits it for you). Or pay the exact amount in one go straight to our UPI ID, shown on your order page. Either way, attach the screenshot and confirm with us on WhatsApp.",
-  },
-  {
-    q: "Do I get lifetime access?",
-    a: "Yes, with the Primary slot. The game is played from your personal account with lifetime access, online and offline.",
-  },
-  {
-    q: "What if something goes wrong?",
-    a: "If we can't complete your order, we refund you in full. Message us on WhatsApp with your order number and we'll sort it out.",
-  },
-];
 
 export default async function Home() {
   const [featured, ps5Games, ps4Games, reviews] = await Promise.all([
@@ -68,12 +39,12 @@ export default async function Home() {
               Level up your <span className="text-gradient">library</span> for less.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
-              The latest PS5 and PS4 games at the best prices in India. Pick a Primary or Secondary slot, pay with UPI,
-              and we deliver it fast.
+              The latest PS5 and PS4 games for less than retail. Pick a Primary slot on your own account or a Secondary slot
+              played from an ID we provide (online only), pay with UPI, and we deliver it fast.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/collections/playstation-games" className="btn btn-primary px-6 py-3.5">
-                Shop PlayStation games
+                Shop PS5 & PS4 games
               </Link>
               <Link href="/#how-it-works" className="btn btn-ghost px-6 py-3.5">
                 How it works

@@ -18,7 +18,7 @@ export const GTA_LAUNCH = {
 };
 
 const DISMISS_KEY = "psgh-gta6-popup-closed";
-const HIDDEN_ON = ["/admin", "/checkout", "/orders", "/login", "/signup", "/search", "/auth"];
+const HIDDEN_ON = ["/admin", "/checkout", "/orders", "/login", "/signup", "/search", "/auth", "/primary"];
 
 function left(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));

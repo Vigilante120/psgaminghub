@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProductBySlug, getProducts } from "@/lib/products";
-import { categoryLabel, fromPrice, inr, productConsoles } from "@/lib/store";
+import { categoryLabel, fromPrice, inr, productConsoles, retailDiscount } from "@/lib/store";
 import Cover from "@/components/Cover";
 import AddToCart from "@/components/AddToCart";
 import HowItWorks from "@/components/HowItWorks";
@@ -41,10 +41,7 @@ export default async function ProductPage({ params }: Props) {
 
   const [relatedAll, ratings] = await Promise.all([getProducts({ category: product.category, limit: 11 }), getProductReviews(product.id)]);
   const related = relatedAll.filter((p) => p.id !== product.id).slice(0, 10);
-  const off =
-    product.compare_at_price && product.compare_at_price > product.price
-      ? Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100)
-      : 0;
+  const off = retailDiscount(product);
 
   return (
     <>
@@ -98,7 +95,11 @@ export default async function ProductPage({ params }: Props) {
             <div className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-1 sm:mt-5">
               {product.secondary_price != null && <span className="pb-1.5 text-sm text-muted">from</span>}
               <span className="font-display text-3xl font-bold sm:text-4xl">{inr(fromPrice(product))}</span>
-              {off > 0 && <span className="pb-1 text-lg text-muted line-through">{inr(product.compare_at_price!)}</span>}
+              {off > 0 && (
+                <span className="pb-1 text-sm text-muted" title="Retail price of the game, for comparison">
+                  Retail price <span className="text-lg line-through">{inr(product.compare_at_price!)}</span>
+                </span>
+              )}
             </div>
 
             <div className="mt-6 max-w-md sm:mt-8">

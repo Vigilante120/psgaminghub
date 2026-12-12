@@ -8,19 +8,18 @@ import { useCart } from "./CartContext";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/collections/playstation-games", label: "PlayStation Games", featured: true },
+  { href: "/collections/playstation-games", label: "PS5 & PS4 Games", featured: true },
   { href: "/#slots", label: "Slots & Rent" },
   { href: "/#how-it-works", label: "How it works" },
 ];
 
-// Little triangle-circle-cross-square cluster that marks the featured link.
+// Generic gamepad that marks the featured link (no console button symbols, to keep clear of trademarks).
 function PadIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 2.5 15 7.5H9z" stroke="#36d6ff" />
-      <circle cx="18.5" cy="12" r="2.6" stroke="#ff3d6e" />
-      <path d="m10.2 15.8 3.6 3.6m0-3.6-3.6 3.6" stroke="#2f6bff" />
-      <rect x="3" y="9.4" width="5.2" height="5.2" rx="0.8" stroke="#8b5cf6" />
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="#36d6ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L15 16H9l-1.8 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7z" />
+      <path d="M7 10.5v3M5.5 12h3" />
+      <path d="M15.5 11.5h.01M17.5 13h.01" stroke="#ff3d6e" strokeWidth="2.6" />
     </svg>
   );
 }

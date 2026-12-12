@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { requireAdminPage } from "@/lib/supabase/server";
 import Cover from "@/components/Cover";
-import { LOW_STOCK, categoryLabel, inr } from "@/lib/store";
+import { DISCOUNT_CHECK, LOW_STOCK, categoryLabel, inr, retailDiscount } from "@/lib/store";
 import type { Product } from "@/lib/types";
 import ProductSearch from "./ProductSearch";
 
@@ -96,7 +96,12 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
                     <span className="text-muted"> / {p.secondary_price != null ? inr(Number(p.secondary_price)) : "—"}</span>
                     <span className="text-muted"> / {p.rent_price != null ? inr(Number(p.rent_price)) : "—"}</span>
                   </div>
-                  {p.compare_at_price && <div className="text-xs text-muted line-through">{inr(Number(p.compare_at_price))}</div>}
+                  {p.compare_at_price && <div className="text-xs text-muted">Retail <span className="line-through">{inr(Number(p.compare_at_price))}</span></div>}
+                  {retailDiscount({ price: Number(p.price), compare_at_price: Number(p.compare_at_price) }) > DISCOUNT_CHECK && (
+                    <div className="text-xs font-semibold text-amber-300" title="Over 70% off retail: check the retail price is accurate">
+                      ⚠ -{retailDiscount({ price: Number(p.price), compare_at_price: Number(p.compare_at_price) })}%: check retail price
+                    </div>
+                  )}
                 </td>
                 <td className="px-4 py-3 text-right font-semibold tabular-nums">
                   {stockText(p.primary_stock)} / {stockText(p.secondary_stock)}
