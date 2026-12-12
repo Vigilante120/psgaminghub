@@ -47,7 +47,7 @@ export default function ContactPage() {
         <li>Store name: {STORE_NAME}</li>
         <li>Legal business name: <Fill value={BUSINESS.legalName} /></li>
         <li>Registered address: <Fill value={BUSINESS.address} /></li>
-        <li>GSTIN: <Fill value={BUSINESS.gstin} /></li>
+        {BUSINESS.gstin && <li>GSTIN: {BUSINESS.gstin}</li>}
         <li>Website: www.psgaminghub.com</li>
       </ul>
 

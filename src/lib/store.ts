@@ -252,20 +252,21 @@ export function reviewName(fullName: string | null | undefined) {
 // is a placeholder: fill it in before this goes live (see the list in the PR / hand-off notes).
 
 export const BUSINESS = {
-  legalName: "[LEGAL BUSINESS NAME]",
-  address: "[REGISTERED ADDRESS]",
-  gstin: "[GSTIN]",
-  supportEmail: "[SUPPORT EMAIL]",
+  legalName: "NB TECH SOLUTION",
+  address: "Sector 40C, Chandigarh",
+  /** null = not GST-registered; the GSTIN line is hidden. */
+  gstin: null as string | null,
+  supportEmail: "support@psgaminghub.com",
   /** e.g. "10 am – 10 pm IST, Monday to Sunday" */
-  supportHours: "[SUPPORT HOURS]",
+  supportHours: "11 am – 12 midnight IST, every day",
   /** Hours in which orders are delivered, e.g. "10 am – 10 pm IST, every day" */
-  workingHours: "[WORKING HOURS]",
-  grievanceOfficer: "[GRIEVANCE OFFICER NAME]",
-  grievanceEmail: "[GRIEVANCE EMAIL]",
+  workingHours: "11 am – 12 midnight IST, every day",
+  grievanceOfficer: "Nishant",
+  grievanceEmail: "support@psgaminghub.com",
   /** e.g. "within 5–7 working days" */
-  refundTimeline: "[REFUND TIMELINE]",
+  refundTimeline: "within 1–3 working days",
   /** How long order records are kept, e.g. "8 years (as Indian tax law requires)" */
-  orderRetention: "[ORDER RECORD RETENTION PERIOD]",
+  orderRetention: "8 years (as Indian tax law requires)",
 } as const;
 
 /** True for a value that is still a [PLACEHOLDER]. */
@@ -274,7 +275,7 @@ export function isPlaceholder(v: string) {
 }
 
 /** "Last updated" / effective date printed on the policy pages. */
-export const POLICIES_UPDATED = "[EFFECTIVE DATE]";
+export const POLICIES_UPDATED = "12 December 2026";
 
 /** Our existing promise, quoted word for word on the FAQ, Refund policy and Terms. */
 export const REFUND_PROMISE = "If we can't complete your order, we refund you in full.";

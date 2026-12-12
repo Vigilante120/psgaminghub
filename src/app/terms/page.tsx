@@ -22,8 +22,8 @@ export default function TermsPage() {
     >
       <H2>1. Who we are</H2>
       <p>
-        {STORE_NAME} is run by <Fill value={BUSINESS.legalName} />, <Fill value={BUSINESS.address} /> (GSTIN{" "}
-        <Fill value={BUSINESS.gstin} />). &quot;We&quot; and &quot;us&quot; in these terms mean {STORE_NAME}.
+        {STORE_NAME} is run by <Fill value={BUSINESS.legalName} />, <Fill value={BUSINESS.address} />
+        {BUSINESS.gstin && <> (GSTIN {BUSINESS.gstin})</>}. &quot;We&quot; and &quot;us&quot; in these terms mean {STORE_NAME}.
       </p>
       <p>
         {STORE_NAME} is an independent store. We are <strong>not affiliated with, endorsed by or sponsored by Sony Interactive
