@@ -252,8 +252,8 @@ export function reviewName(fullName: string | null | undefined) {
 // is a placeholder: fill it in before this goes live (see the list in the PR / hand-off notes).
 
 export const BUSINESS = {
-  legalName: "NB TECH SOLUTION",
-  address: "Sector 40C, Chandigarh",
+  legalName: "NB Tech Solutions",
+  address: "Housing Board, Sector 40A, Chandigarh 160036",
   /** null = not GST-registered; the GSTIN line is hidden. */
   gstin: null as string | null,
   supportEmail: "support@psgaminghub.com",
