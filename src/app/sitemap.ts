@@ -13,6 +13,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: "daily", priority: 1 },
+    ...["/about", "/contact", "/shipping-policy", "/refund-policy", "/terms", "/privacy-policy"].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.3,
+    })),
     ...CATEGORIES.map((c) => ({
       url: `${SITE_URL}/collections/${c.slug}`,
       lastModified: now,

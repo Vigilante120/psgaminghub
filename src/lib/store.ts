@@ -231,3 +231,12 @@ export function reviewName(fullName: string | null | undefined) {
   const first = parts[0].slice(0, 30);
   return parts.length > 1 ? `${first} ${parts[parts.length - 1][0].toUpperCase()}.` : first;
 }
+
+// ---------- Store contact & policies ---------------------------------
+
+/** Public support email shown on the Contact and policy pages; null shows WhatsApp only. */
+export const SUPPORT_EMAIL: string | null = null;
+/** "Last updated" date printed on the policy pages. */
+export const POLICIES_UPDATED = "12 December 2026";
+/** Longest a refund takes to reach the customer, in working days (Refund policy). */
+export const REFUND_DAYS = 7;

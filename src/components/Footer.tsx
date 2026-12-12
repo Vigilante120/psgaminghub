@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { CATEGORIES } from "@/lib/store";
+import { LEGAL_LINKS } from "./LegalPage";
 
 export default function Footer() {
   const wa = process.env.NEXT_PUBLIC_WHATSAPP;
   return (
     <footer className="mt-16 border-t sm:mt-24 border-line bg-panel/40">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-10 sm:py-14 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-10 sm:py-14 md:grid-cols-5">
         <div className="col-span-2">
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -39,6 +40,7 @@ export default function Footer() {
             <li><Link href="/#how-it-works" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">How delivery works</Link></li>
             <li><Link href="/#faq" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">FAQ</Link></li>
             <li><Link href="/orders" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">Track my order</Link></li>
+            <li><Link href="/contact" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">Contact us</Link></li>
             {wa && (
               <li>
                 <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">
@@ -46,6 +48,18 @@ export default function Footer() {
                 </a>
               </li>
             )}
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-display text-sm font-semibold uppercase tracking-wider">Company</h4>
+          <ul className="mt-2 text-sm text-muted lg:mt-4 lg:space-y-2.5">
+            {LEGAL_LINKS.filter((l) => l.href !== "/contact").map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
