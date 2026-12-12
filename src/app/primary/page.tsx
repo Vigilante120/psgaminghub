@@ -7,9 +7,9 @@ import SetupVideos from "@/components/SetupVideos";
 import { DISCOUNT_CHECK, STORE_NAME, inr, productConsoles, retailDiscount, whatsappLink } from "@/lib/store";
 
 // Landing page for Meta ad traffic: straight to the Primary slot. No countdowns, no stock pressure,
-// no "best price" claims; the saving shown is worked out from our own Primary and retail prices.
+// no "best price" or "own the game" claims (customers play on their account; we don't transfer ownership); the saving shown is worked out from our own Primary and retail prices.
 
-const TITLE = "Own PS5 & PS4 games on your own account, for less than retail";
+const TITLE = "Play PS5 & PS4 games on your own account, for less than retail";
 const DESCRIPTION =
   "Primary slot: play from your personal account with lifetime access, online and offline. Pay with UPI, set up with you on WhatsApp.";
 
@@ -53,7 +53,7 @@ export default async function PrimaryLanding() {
             Primary slot · PS5 · PS4
           </span>
           <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl">
-            Own the game on <span className="text-gradient">your own account</span>, for less than retail
+            Play on <span className="text-gradient">your own account</span>, for less than retail
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Play from your personal account with lifetime access, online and offline.
@@ -74,7 +74,7 @@ export default async function PrimaryLanding() {
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
             { t: "Your personal account", b: "The game is played from your own account on your PS5 or PS4." },
-            { t: "Lifetime access", b: "It's yours to keep playing. No subscription and no time limit." },
+            { t: "Lifetime access", b: "Keep playing with no subscription and no time limit." },
             { t: "Online & offline", b: "Play with or without an internet connection." },
           ].map((x) => (
             <div key={x.t} className="rounded-2xl border border-line bg-panel p-5">

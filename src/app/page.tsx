@@ -11,7 +11,7 @@ import { FAQ } from "@/lib/faq";
 
 export const metadata = { alternates: { canonical: "/" } };
 
-const PERKS = ["⚡ Fast delivery", "💸 Prices that make sense", "📲 Pay with any UPI app", "🎧 WhatsApp support", "✅ Primary: on your own account", "🧾 Purchase receipt with every order"];
+const PERKS = ["⚡ Fast delivery", "💸 Prices that make sense", "📲 Pay with any UPI app", "🎧 WhatsApp support", "✅ Primary: play on your own account", "🧾 Purchase receipt with every order"];
 
 
 export default async function Home() {
@@ -39,7 +39,7 @@ export default async function Home() {
               Level up your <span className="text-gradient">library</span> for less.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
-              The latest PS5 and PS4 games for less than retail. Pick a Primary slot on your own account or a Secondary slot
+              The latest PS5 and PS4 games for less than retail. Pick a Primary slot to play on your own account, or a Secondary slot
               played from an ID we provide (online only), pay with UPI, and we deliver it fast.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
